@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Dashboard | Healify</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #e0f2fe, #e0e7ff);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: linear-gradient(180deg, #2563eb 0%, #1e3a8a 100%);
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 0 0.5px rgba(255, 255, 255, 0.3);
+    }
+
+    .sidebar a {
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .sidebar a:hover,
+    .sidebar .activeTab {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateX(4px);
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 1rem;
+      transition: all 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .avatar {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: white;
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+    }
+
+    .service-card {
+      transition: all 0.4s ease;
+    }
+
+    .service-card:hover {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: white;
+      transform: translateY(-6px);
+      box-shadow: 0 8px 16px rgba(79, 70, 229, 0.3);
+    }
+
+    .service-card:hover p {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #2563eb;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body class="flex h-screen">
+
+  <aside class="sidebar w-64 text-white flex flex-col justify-between fixed inset-y-0">
+    <div>
+      <div class="p-6 text-2xl font-bold border-b border-white/20">Healify</div>
+      <nav class="mt-6 space-y-1">
+        <a id="dashboardTab" href="patient-dashboard.html" class="block px-6 py-2 rounded-lg activeTab">Dashboard</a>
+        <a href="#about" class="block px-6 py-2 rounded-lg">About Us</a>
+        <a href="#services" class="block px-6 py-2 rounded-lg">Services</a>
+        <a href="#doctors" class="block px-6 py-2 rounded-lg">Doctors</a>
+        <a id="appointmentsTab" href="#appointmentsPage" class="block px-6 py-2 rounded-lg">My Appointments</a>
+      </nav>
+
+    </div>
+    <div class="p-6 border-t border-white/20">
+      <button id="logoutBtn"
+        class="w-full bg-white text-blue-600 font-semibold py-2 rounded-lg hover:bg-blue-50 transition-all">
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <div class="flex-1 ml-64 flex flex-col overflow-hidden">
+
+    <header class="bg-white/90 backdrop-blur-md shadow-sm p-4 flex justify-between items-center">
+      <h2 class="text-xl font-semibold text-gray-700">
+        Welcome, <span class="text-blue-600">Patient</span>
+      </h2>
+      <div class="avatar">P</div>
+    </header>
+
+    <main id="dashboardPage" class="p-6 overflow-y-auto flex-1 space-y-16">
+
+      <div
+        class="bg-gradient-to-r from-blue-600 to-indigo-500 rounded-2xl text-white p-6 flex justify-between items-center shadow-lg card">
+        <div>
+          <h2 class="text-2xl font-semibold">Book Appointments Easily</h2>
+          <p class="text-white/90 mt-1">Choose your preferred doctor and available time slot</p>
+        </div>
+        <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" class="w-24 drop-shadow-xl"
+          alt="banner image" />
+      </div>
+
+      <section id="about" class="card p-10 shadow text-center">
+        <h2 class="text-3xl font-semibold text-gray-800 mb-3">About Us</h2>
+        <p class="text-gray-600 leading-relaxed max-w-3xl mx-auto">
+          Healify is your trusted health companion. Our mission is to make healthcare accessible, modern, and efficient
+          for everyone.
+          We connect you with experienced doctors and provide seamless online appointment experiences —
+          because your well-being is our top priority.
+        </p>
+        <img src="https://cdn-icons-png.flaticon.com/512/2966/2966481.png" alt="about"
+          class="w-40 mx-auto mt-6 drop-shadow-lg">
+      </section>
+
+
+<section id="services" class="text-center space-y-8">
+  <h2 class="text-3xl font-semibold text-gray-800">Our Services</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    
+    <div class="card service-card p-6 cursor-pointer">
+      <img src="../icons/health.png" class="w-16 mx-auto mb-4" alt="icon" />
+      <h3 class="font-semibold text-lg mb-2">Health Checkups</h3>
+      <p class="text-sm text-gray-500">Comprehensive assessments for early disease detection and prevention.</p>
+    </div>
+
+    <div class="card service-card p-6 cursor-pointer">
+      <img src="../icons/online.png" class="w-16 mx-auto mb-4" alt="icon" />
+      <h3 class="font-semibold text-lg mb-2">Online Consultation</h3>
+      <p class="text-sm text-gray-500">Instantly connect with experienced doctors via secure video calls.</p>
+    </div>
+
+    <div class="card service-card p-6 cursor-pointer">
+      <img src="../icons/emergeny.png" class="w-16 mx-auto mb-4" alt="icon" />
+      <h3 class="font-semibold text-lg mb-2">Emergency Care</h3>
+      <p class="text-sm text-gray-500">Quick response medical support in case of emergencies.</p>
+    </div>
+
+    <div class="card service-card p-6 cursor-pointer">
+      <img src="../icons/labotory.png" class="w-16 mx-auto mb-4" alt="icon" />
+      <h3 class="font-semibold text-lg mb-2">Laboratory Tests</h3>
+      <p class="text-sm text-gray-500">Accurate diagnostics and test reports with trusted labs.</p>
+    </div>
+
+    <div class="card service-card p-6 cursor-pointer">
+      <img src="../icons/pharmacy.png" class="w-16 mx-auto mb-4" alt="icon" />
+      <h3 class="font-semibold text-lg mb-2">Pharmacy Support</h3>
+      <p class="text-sm text-gray-500">Order prescribed medicines and get them delivered to your home.</p>
+    </div>
+
+    <div class="card service-card p-6 cursor-pointer">
+      <img src="../icons/brain.png" class="w-16 mx-auto mb-4" alt="icon" />
+      <h3 class="font-semibold text-lg mb-2">Mental Health Care</h3>
+      <p class="text-sm text-gray-500">Confidential therapy and counseling sessions with specialists.</p>
+    </div>
+
+  </div>
+</section>
+
+
+      <section id="doctors" class="card p-6 shadow mb-8">
+        <h3 class="text-lg font-semibold text-gray-700 mb-4">Available Doctors</h3>
+        <div id="doctorsContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">Loading doctors...</div>
+      </section>
+    </main>
+
+
+    <main id="appointmentsPage" class="hidden p-6 overflow-y-auto flex-1">
+      <h2 class="text-2xl font-semibold mb-4 text-gray-700">My Appointments</h2>
+      <div id="appointmentsList" class="space-y-4"></div>
+    </main>
+  </div>
+
+<div id="appointmentForm" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+  <div class="bg-white p-6 rounded-xl shadow-lg w-96 card">
+    <h3 class="text-lg font-semibold text-gray-700 mb-3">Book Appointment</h3>
+    <p id="doctorNameDisplay" class="text-sm text-gray-500 mb-3"></p>
+
+    <input id="patientName" type="text" placeholder="Your Name" 
+           class="w-full border rounded-lg px-3 py-2 mb-3 focus:ring-2 focus:ring-blue-500" />
+
+    <input id="patientPhone" type="text" placeholder="Phone Number" 
+           class="w-full border rounded-lg px-3 py-2 mb-3 focus:ring-2 focus:ring-blue-500" />
+
+    <input id="patientAddress" type="text" placeholder="Address" 
+           class="w-full border rounded-lg px-3 py-2 mb-3 focus:ring-2 focus:ring-blue-500" />
+
+    <input id="appointDate" type="date" 
+           class="w-full border rounded-lg px-3 py-2 mb-3 focus:ring-2 focus:ring-blue-500" />
+
+    <input id="appointTime" type="time" 
+           class="w-full border rounded-lg px-3 py-2 mb-3 focus:ring-2 focus:ring-blue-500" />
+
+    <button id="submitAppointment" 
+            class="bg-blue-600 text-white px-4 py-2 rounded-lg w-full hover:bg-blue-700 transition">Book</button>
+    <button id="cancelAppointment" 
+            class="mt-2 text-gray-500 w-full hover:text-gray-700">Cancel</button>
+  </div>
+</div>
+
+
+
+  <script src="patient.js" type="module"></script>
+</body>
+
+</html>
