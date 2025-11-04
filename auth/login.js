@@ -22,7 +22,7 @@ const errorMsg = document.getElementById('errorMsg');
 loginForm.addEventListener('submit', e => {
   e.preventDefault();
   errorMsg.textContent = '';
-
+  
   const email = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value.trim();
 
